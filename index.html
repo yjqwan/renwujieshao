@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>《红星照耀中国》人物卡片</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#C41E3A', // 中国红
+                        secondary: '#D4AF37', // 金色
+                        dark: '#1A1A1A',
+                        light: '#F8F9FA',
+                    },
+                    fontFamily: {
+                        sans: ['Noto Sans SC', 'sans-serif'],
+                        serif: ['Noto Serif SC', 'serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            }
+            .card-hover {
+                transition: all 0.3s ease;
+            }
+            .card-hover:hover {
+                transform: translateY(-10px);
+                box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            }
+            .bg-pattern {
+                background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-dark text-light bg-pattern min-h-screen">
+    <!-- 顶部导航 -->
+    <header class="sticky top-0 z-50 bg-dark/90 backdrop-blur-md border-b border-primary/30">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="index.html" class="flex items-center space-x-2">
+                <i class="fa fa-star text-secondary text-2xl"></i>
+                <span class="font-serif font-bold text-xl">红星照耀中国</span>
+            </a>
+            <nav class="hidden md:flex space-x-6">
+                <a href="index.html" class="text-secondary font-medium">首页</a>
+                <a href="mao.html" class="hover:text-secondary transition-colors duration-300">毛泽东</a>
+                <a href="zhou.html" class="hover:text-secondary transition-colors duration-300">周恩来</a>
+                <a href="zhu.html" class="hover:text-secondary transition-colors duration-300">朱德</a>
+                <a href="peng.html" class="hover:text-secondary transition-colors duration-300">彭德怀</a>
+				<a href="guanyuwomen.html" class="hover:text-secondary transition-colors duration-300">关于我们</a>
+            </nav>
+            <button class="md:hidden text-2xl" id="menuToggle">
+                <i class="fa fa-bars"></i>
+            </button>
+        </div>
+        <!-- 移动端菜单 -->
+        <div id="mobileMenu" class="hidden md:hidden bg-dark/95 backdrop-blur-md border-b border-primary/30">
+            <div class="container mx-auto px-4 py-3 flex flex-col space-y-3">
+                <a href="index.html" class="py-2 hover:text-secondary transition-colors duration-300">首页</a>
+                <a href="mao.html" class="py-2 hover:text-secondary transition-colors duration-300">毛泽东</a>
+                <a href="zhou.html" class="py-2 hover:text-secondary transition-colors duration-300">周恩来</a>
+                <a href="zhu.html" class="py-2 hover:text-secondary transition-colors duration-300">朱德</a>
+                <a href="peng.html" class="py-2 hover:text-secondary transition-colors duration-300">彭德怀</a>
+				<a href="guanyuwomen.html" class="py-2 hover:text-secondary transition-colors duration-300">关于我们</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- 标题区域 -->
+        <section class="relative py-20 md:py-32 overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-r from-primary/20 to-dark z-0"></div>
+            <div class="absolute top-0 left-0 w-full h-full bg-[url('标题背景.png')] bg-cover bg-center opacity-10 z-[-1]"></div>
+            
+            <div class="container mx-auto px-4 relative z-10">
+                <div class="max-w-4xl mx-auto text-center">
+                    <h1 class="text-[clamp(1.85rem,5vw,4rem)] font-serif font-bold mb-6 text-shadow leading-tight">
+                        <span class="text-primary">《红星照耀中国》</span> 人物卡片
+                    </h1>
+                    <p class="text-lg md:text-xl text-gray-300 mb-10 max-w-2xl mx-auto">
+                        埃德加·斯诺的经典著作，记录了他在延安苏区的采访经历，
+                        首次向世界揭示了中国共产党和红军的真实面貌。
+                    </p>
+                    <div class="flex justify-center">
+                        <a href="#characters" class="group flex items-center space-x-2 bg-primary hover:bg-primary/80 text-white font-medium py-3 px-6 rounded-md transition-all duration-300 transform hover:-translate-y-1">
+                            <span>探索人物</span>
+                            <i class="fa fa-arrow-down group-hover:animate-bounce"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 装饰元素 -->
+            <div class="absolute bottom-0 left-0 w-full h-16 bg-gradient-to-t from-dark to-transparent"></div>
+        </section>
+
+        <!-- 书籍简介 -->
+        <section class="py-16 bg-dark">
+            <div class="container mx-auto px-4">
+                <div class="max-w-5xl mx-auto">
+                    <div class="flex flex-col md:flex-row gap-10 items-center">
+                        <div class="md:w-1/3">
+                            <div class="relative">
+                                <div class="absolute -inset-1 bg-gradient-to-r from-primary to-secondary rounded-lg blur opacity-30"></div>
+                                <img src="原书封面.jpg" alt="《红星照耀中国》书籍封面" class="relative rounded-lg shadow-xl w-full object-cover h-[400px]">
+                            </div>
+                        </div>
+                        <div class="md:w-2/3">
+                            <h2 class="text-3xl font-serif font-bold mb-6 text-secondary">关于《红星照耀中国》</h2>
+							<p>作者简介</p>
+                            <p class="text-gray-300 mb-4 leading-relaxed">
+                                埃德加·斯诺（1905-1972），美国记者。他于1928年来华，于1936年访问陕北，写了大量通讯报道，成为第一个采访苏区的西方新闻记者。1937年卢沟桥事变前夕，他完成了《红星照耀中国》的写作。1937年10月，《红星照耀中国》在英国伦敦公开出版，在中外进步读者中引起极大轰动。主要著作有《远东前线》《为亚洲而战》等。
+                            </p>
+							<br>
+							<p>内容简介</p>
+                            <p class="text-gray-300 mb-4 leading-relaxed">
+                                《红星照耀中国》，曾易名为《西行漫记》，是一部文笔优美、纪实性很强的报道性作品。斯诺真实地记录了自己1936年6月至10月间在陕北进行实地采访时的所见所闻，客观地向全世界报道了共产党和红军的真实情况，使西方人更多地了解到中国共产党人的真实生活。<br><br>
+								全书共11篇，主要包括：（1）关于红军长征的介绍；（2）对中国共产党和红军领导人的采访；（3）介绍中国共产党的抗日主张和红军的军事谋略；（4）作者采访经历和感受。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 人物卡片区域 -->
+        <section id="characters" class="py-20 bg-gradient-to-b from-dark to-dark/90">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-serif font-bold mb-16 text-center">
+                    <span class="relative inline-block">
+                        主要人物介绍
+                        <span class="absolute -bottom-2 left-0 w-full h-1 bg-primary"></span>
+                    </span>
+                </h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- 毛泽东 -->
+                    <a href="mao.html" class="card-hover group">
+                        <div class="bg-dark border border-gray-800 rounded-xl overflow-hidden shadow-lg">
+                            <div class="relative h-64 overflow-hidden">
+                                <img src="人物图片/mao.jpg" alt="毛泽东" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                                <div class="absolute inset-0 bg-gradient-to-t from-dark to-transparent"></div>
+                                <div class="absolute bottom-4 left-4 right-4">
+                                    <h3 class="text-2xl font-bold text-white text-shadow">毛泽东</h3>
+                                    <p class="text-gray-200 text-sm">中国共产党中央委员会主席</p>
+                                </div>
+                            </div>
+                            <div class="p-5">
+                                <p class="text-gray-400 text-sm mb-4">
+                                    中国共产党、中国人民解放军和中华人民共和国的主要缔造者和领导人。
+                                </p>
+                                <div class="flex items-center text-primary group-hover:text-secondary transition-colors">
+                                    <span>查看详情</span>
+                                    <i class="fa fa-arrow-right ml-2 transition-transform group-hover:translate-x-1"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                    
+                    <!-- 周恩来 -->
+                    <a href="zhou.html" class="card-hover group">
+                        <div class="bg-dark border border-gray-800 rounded-xl overflow-hidden shadow-lg">
+                            <div class="relative h-64 overflow-hidden">
+                                <img src="人物图片/zhou.jpg" alt="周恩来" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                                <div class="absolute inset-0 bg-gradient-to-t from-dark to-transparent"></div>
+                                <div class="absolute bottom-4 left-4 right-4">
+                                    <h3 class="text-2xl font-bold text-white text-shadow">周恩来</h3>
+                                    <p class="text-gray-200 text-sm">中国共产党中央革命军事委员会副主席</p>
+                                </div>
+                            </div>
+                            <div class="p-5">
+                                <p class="text-gray-400 text-sm mb-4">
+                                    中国共产党和中华人民共和国的主要领导人之一，杰出的无产阶级革命家、政治家、军事家。
+                                </p>
+                                <div class="flex items-center text-primary group-hover:text-secondary transition-colors">
+                                    <span>查看详情</span>
+                                    <i class="fa fa-arrow-right ml-2 transition-transform group-hover:translate-x-1"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                    
+                    <!-- 朱德 -->
+                    <a href="zhu.html" class="card-hover group">
+                        <div class="bg-dark border border-gray-800 rounded-xl overflow-hidden shadow-lg">
+                            <div class="relative h-64 overflow-hidden">
+                                <img src="人物图片/zhu.png" alt="朱德" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                                <div class="absolute inset-0 bg-gradient-to-t from-dark to-transparent"></div>
+                                <div class="absolute bottom-4 left-4 right-4">
+                                    <h3 class="text-2xl font-bold text-white text-shadow">朱德</h3>
+                                    <p class="text-gray-200 text-sm">中国工农红军总司令</p>
+                                </div>
+                            </div>
+                            <div class="p-5">
+                                <p class="text-gray-400 text-sm mb-4">
+                                    伟大的无产阶级革命家、政治家、军事家，中国人民解放军的主要缔造者之一。
+                                </p>
+                                <div class="flex items-center text-primary group-hover:text-secondary transition-colors">
+                                    <span>查看详情</span>
+                                    <i class="fa fa-arrow-right ml-2 transition-transform group-hover:translate-x-1"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                    
+                    <!-- 彭德怀 -->
+                    <a href="peng.html" class="card-hover group">
+                        <div class="bg-dark border border-gray-800 rounded-xl overflow-hidden shadow-lg">
+                            <div class="relative h-64 overflow-hidden">
+                                <img src="人物图片/peng.jpg" alt="彭德怀" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                                <div class="absolute inset-0 bg-gradient-to-t from-dark to-transparent"></div>
+                                <div class="absolute bottom-4 left-4 right-4">
+                                    <h3 class="text-2xl font-bold text-white text-shadow">彭德怀</h3>
+                                    <p class="text-gray-200 text-sm">中华人民共和国开国元帅</p>
+                                </div>
+                            </div>
+                            <div class="p-5">
+                                <p class="text-gray-400 text-sm mb-4">
+                                    伟大的无产阶级革命家、政治家、军事家，中国人民解放军的创始人和领导人之一。
+                                </p>
+                                <div class="flex items-center text-primary group-hover:text-secondary transition-colors">
+                                    <span>查看详情</span>
+                                    <i class="fa fa-arrow-right ml-2 transition-transform group-hover:translate-x-1"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 名言引用 -->
+        <section class="py-20 bg-primary/10">
+            <div class="container mx-auto px-4">
+                <div class="max-w-4xl mx-auto text-center">
+                    <i class="fa fa-quote-left text-4xl text-primary/50 mb-6"></i>
+                    <blockquote class="text-xl md:text-2xl text-gray-200 italic mb-8 leading-relaxed">
+                        "红军不怕远征难，万水千山只等闲。五岭逶迤腾细浪，乌蒙磅礴走泥丸。"
+                    </blockquote>
+                    <cite class="text-secondary font-serif">—— 毛泽东《七律·长征》</cite>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark border-t border-gray-800 py-10">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <div class="flex items-center space-x-2 mb-2">
+                        <i class="fa fa-star text-secondary"></i>
+                        <span class="font-serif font-bold text-lg">《红星照耀中国》人物档案卡</span>
+                    </div>
+                  </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-500 text-sm">
+                <</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 移动端菜单切换
+        document.getElementById('menuToggle').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // 页面加载动画
+        window.addEventListener('load', () => {
+            document.body.classList.add('loaded');
+        });
+    </script>
+</body>
+</html>
